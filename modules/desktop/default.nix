@@ -10,22 +10,11 @@ in
 {
   options.arcworks.desktop = {
     enable = lib.mkEnableOption "graphical desktop configuration";
-    debug = lib.mkEnableOption "debug tools";
     dualBoot = lib.mkEnableOption "Windows dual boot";
   };
 
   config = lib.mkIf cfg.enable {
     networking.networkmanager.enable = true;
-
-    # debug tooling
-    environment.systemPackages =
-      with pkgs;
-      lib.optionals cfg.debug [
-        clinfo
-        glxinfo
-        wayland-utils
-        vulkan-tools
-      ];
 
     # enable graphics
     hardware.graphics.enable = true;
