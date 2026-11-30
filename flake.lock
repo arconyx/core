@@ -23,31 +23,31 @@
         ]
       },
       "locked": {
-        "lastModified": 1779726825,
-        "narHash": "sha256-RUkMrREjKDQrA+dA9+xZviGAxM5W1aVdyOr/bSYpHrE=",
+        "lastModified": 1796067365,
+        "narHash": "sha256-GMsuhRbsixRg99kZt8tELXirgzTHQw5YYjYPiJDjjvE=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "b179bde238977f7d4454fc770b1a727eaf55111c",
+        "rev": "475da2fb56cd614867ca5609822d0423463df245",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
-        "ref": "release-26.05",
+        "ref": "release-26.11",
         "repo": "home-manager",
         "type": "github"
       }
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1779971959,
-        "narHash": "sha256-psmr7iqDt3hBNgxmITgmUHmjM3uUvpvLvMlHqLeJM4I=",
-        "rev": "ec942ba042dad5ef097e2ef3a3effc034241f011",
+        "lastModified": 1795925868,
+        "narHash": "sha256-kHGOWDAPZsuu9KO37Woo6LswTd86eyS8RsK51wfEMTY=",
+        "rev": "113c61690ba6e41a3ad5d24e97c0e34f87667543",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.590.ec942ba042da/nixexprs.tar.xz?lastModified=1779971959&rev=ec942ba042dad5ef097e2ef3a3effc034241f011"
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11beta506.113c61690ba6/nixexprs.tar.zst?lastModified=1795925868&rev=113c61690ba6e41a3ad5d24e97c0e34f87667543"
       },
       "original": {
         "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz"
+        "url": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
       }
     },
     "pre-commit-hooks": {
