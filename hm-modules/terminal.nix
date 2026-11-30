@@ -116,7 +116,7 @@ in
         enable = true;
         settings."*" = {
           hashKnownHosts = true;
-          addKeysToAgent = "confirm";
+          addKeysToAgent = "yes";
         };
         enableDefaultConfig = false;
       };
