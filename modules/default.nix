@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 {
   imports = [
     ./desktop
@@ -17,7 +17,7 @@
       }
     ];
 
-    arcworks.systemd-boot.enable = true;
+    arcworks.systemd-boot.enable = lib.mkDefault true;
 
     security = {
       run0 = {
