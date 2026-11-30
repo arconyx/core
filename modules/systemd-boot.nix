@@ -7,7 +7,10 @@ let
   cfg = config.arcworks.systemd-boot;
 in
 {
-  options.arcworks.systemd-boot.enable = lib.mkEnableOption "true";
+  options.arcworks.systemd-boot = {
+    enable = lib.mkEnableOption "systemd-boot";
+    enableBootCounting = lib.mkEnableOption "automatic boot assessment and rollback";
+  };
 
   config = lib.mkIf cfg.enable {
     assertions = [
@@ -20,6 +23,8 @@ in
     boot.loader.systemd-boot = {
       enable = true;
       editor = false;
+
+      bootCounting.enable = cfg.enableBootCounting;
     };
 
     boot.loader.efi.canTouchEfiVariables = true;
