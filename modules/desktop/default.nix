@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -18,11 +17,6 @@ in
 
     # enable graphics
     hardware.graphics.enable = true;
-
-    fonts.packages = with pkgs; [
-      font-awesome # offload to hyprland config?
-      julia-mono
-    ];
 
     # audio
     security.rtkit.enable = true;
