@@ -7,6 +7,7 @@
     ./services
 
     ./nvidia.nix
+    ./switch-fix.nix
     ./systemd-boot.nix
   ];
 

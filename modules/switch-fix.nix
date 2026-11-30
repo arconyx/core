@@ -22,9 +22,13 @@ let
     run0 systemctl stop nix-autorollback.service
     run0 rm ${rollback-profile-path}
   '';
+
+  cfg = config.arcworks.switch-fix;
 in
 {
-  config = lib.mkIf config.arcworks.server.enable {
+  options.arcworks.switch-fix.enable = lib.mkEnableOption "switch-fix";
+
+  config = lib.mkIf cfg.enable {
     environment.systemPackages = [
       set-rollback-current
       set-rollback-booted
@@ -48,7 +52,7 @@ in
         fi
       '';
       serviceConfig = {
-        Type = "simple";
+        Type = "oneshot";
         User = "root";
       };
     };

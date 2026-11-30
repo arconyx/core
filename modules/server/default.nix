@@ -7,10 +7,6 @@ let
   cfg = config.arcworks.server;
 in
 {
-  imports = [
-    ./switch-fix.nix
-  ];
-
   options.arcworks.server.enable = lib.mkEnableOption "server config";
 
   config = lib.mkIf cfg.enable {
