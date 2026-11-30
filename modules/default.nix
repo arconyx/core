@@ -18,5 +18,12 @@
     ];
 
     arcworks.systemd-boot.enable = true;
+
+    security = {
+      run0 = {
+        enableSudoAlias = true;
+      };
+      sudo.enable = false;
+    };
   };
 }

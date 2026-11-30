@@ -11,16 +11,16 @@ let
   rollback-profile-path = "/var/lib/nix-autorollback/profile";
   rollback-delay = "600";
   set-rollback-current = pkgs.writeShellScriptBin "set-rollback-to-current" ''
-    sudo mkdir -p $(dirname ${rollback-profile-path})
-    sudo ln -sf $(readlink /run/current-system) ${rollback-profile-path}
+    run0 mkdir -p $(dirname ${rollback-profile-path})
+    run0 ln -sf $(readlink /run/current-system) ${rollback-profile-path}
   '';
   set-rollback-booted = pkgs.writeShellScriptBin "set-rollback-to-booted" ''
-    sudo mkdir -p $(dirname ${rollback-profile-path})
-    sudo ln -sf $(readlink /run/booted-system) ${rollback-profile-path}
+    run0 mkdir -p $(dirname ${rollback-profile-path})
+    run0 ln -sf $(readlink /run/booted-system) ${rollback-profile-path}
   '';
   cancel-rollback = pkgs.writeShellScriptBin "cancel-rollback" ''
-    sudo systemctl stop nix-autorollback.service
-    sudo rm ${rollback-profile-path}
+    run0 systemctl stop nix-autorollback.service
+    run0 rm ${rollback-profile-path}
   '';
 in
 {
