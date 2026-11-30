@@ -15,5 +15,7 @@ in
 
     # help maintain connections
     systemd.services.tailscaled.restartIfChanged = false;
+
+    arcworks.switch-fix.enable = true;
   };
 }

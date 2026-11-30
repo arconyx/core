@@ -3,10 +3,10 @@
   imports = [
     ./desktop
     ./network
-    ./server
     ./services
 
     ./nvidia.nix
+    ./server.nix
     ./switch-fix.nix
     ./systemd-boot.nix
   ];
