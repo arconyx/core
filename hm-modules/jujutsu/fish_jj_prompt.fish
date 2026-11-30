@@ -12,7 +12,7 @@ if not jj root --quiet &>/dev/null
 end
 
 # Generate prompt
-jj log --ignore-working-copy --no-graph --color always -r @ -T '
+jj log --no-graph --color always -r @ -T '
     surround(
         " (",
         ")",
