@@ -25,6 +25,10 @@
       run0 = {
         enable = true;
         enableSudoAlias = true;
+        persistentAuth = {
+          enable = true;
+          enableRemote = true;
+        };
       };
       sudo.enable = false;
     };
