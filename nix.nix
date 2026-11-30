@@ -55,6 +55,8 @@
     options = "--delete-older-than 14d";
   };
 
+  nix.buildLogRetention = "30d";
+
   # Generate documentation including all module options
   # Accessible with `man configuration.nix` or `nixos-help` (html)
   # Had rebuild time impacts
