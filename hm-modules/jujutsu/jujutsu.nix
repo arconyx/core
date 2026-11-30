@@ -18,6 +18,16 @@
             private-commits = "description(glob:'wip:*') | description(glob:'private:*') | description(glob:'broken:*')";
           };
 
+          fix.tools = {
+            nix-fmt = {
+              command = [
+                "nix"
+                "fmt"
+                "--no-update-lock-file"
+              ];
+            };
+          };
+
           revsets = {
             bookmark-advance-to = "closest_pushable(@)";
           };
