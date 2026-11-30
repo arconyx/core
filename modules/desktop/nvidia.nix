@@ -30,15 +30,23 @@ in
         assertion = config.arcworks.desktop.enable;
         message = "arcworks.desktop.nvidia.enable requires arcworks.desktop.enable";
       }
+      {
+        assertion = config.hardware.graphics.enable;
+        message = "arcworks.desktop.nvidia.enable requires hardware.graphics.enable";
+      }
     ];
 
     # Load nvidia driver for Xorg and Wayland
-    # This transitively enables nvidia support via hardware.nvidia
-    # TODO: Replace with a simple hardware.nvidia.enable
     services.xserver.videoDrivers = [ "nvidia" ];
-    hardware.nvidia.open = cfg.open;
+    hardware.nvidia = {
+      enable = true;
+      open = cfg.open;
+      branch = "production";
+    };
+
     # not needed for hardware functionality but useful
     environment.systemPackages = [ pkgs.nvtopPackages.nvidia ];
+
     # gpu acceleration
     # Also requires changes in firefox `about:config`
     # https://github.com/elFarto/nvidia-vaapi-driver/#firefox
