@@ -5,10 +5,10 @@
   ...
 }:
 let
-  cfg = config.arcworks.desktop.nvidia;
+  cfg = config.arcworks.nvidia;
 in
 {
-  options.arcworks.desktop.nvidia = {
+  options.arcworks.nvidia = {
     enable = lib.mkEnableOption "nvidia support";
     open = lib.mkOption {
       description = ''
@@ -27,10 +27,8 @@ in
   config = lib.mkIf cfg.enable {
     assertions = [
       {
-        assertion = config.arcworks.desktop.enable;
-        message = "arcworks.desktop.nvidia.enable requires arcworks.desktop.enable";
-      }
-      {
+        # We don't just enable graphics because it'll catch cases where it is
+        # accidentally enabled, e.g. on a server with graphics disabled
         assertion = config.hardware.graphics.enable;
         message = "arcworks.desktop.nvidia.enable requires hardware.graphics.enable";
       }
@@ -39,7 +37,6 @@ in
     # Load nvidia driver for Xorg and Wayland
     services.xserver.videoDrivers = [ "nvidia" ];
     hardware.nvidia = {
-      enable = true;
       open = cfg.open;
       branch = "production";
     };

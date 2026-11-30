@@ -8,10 +8,6 @@ let
   cfg = config.arcworks.desktop;
 in
 {
-  imports = [
-    ./nvidia.nix
-  ];
-
   options.arcworks.desktop = {
     enable = lib.mkEnableOption "graphical desktop configuration";
     debug = lib.mkEnableOption "debug tools";

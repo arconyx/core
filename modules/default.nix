@@ -6,6 +6,7 @@
     ./server
     ./services
 
+    ./nvidia.nix
     ./systemd-boot.nix
   ];
 
