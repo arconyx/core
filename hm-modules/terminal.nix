@@ -60,7 +60,14 @@ in
         icons = "auto";
       };
 
-      fd.enable = true;
+      fd = {
+        enable = true;
+        ignores = [
+          ".direnv/"
+          ".jj/"
+          ".git/"
+        ];
+      };
 
       fish = {
         enable = true;
