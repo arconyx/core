@@ -1,13 +1,32 @@
 {
+  lib,
   pkgs,
   ...
 }:
+let
+  # We want to use the ~latest Lix but nixos-26.11 has 2.95 despite 2.96 being out.
+  # This enforces a minimum so that we use 2.96 or a newer version from nixpkgs
+  # We use this function to keep `nix.package` and the overlays in sync.
+  lixSet =
+    somePkgs:
+    let
+      minSet = somePkgs.lixPackageSets.lix_2_96;
+      latestSet = somePkgs.lixPackageSets.latest;
+    in
+    if (lib.versionOlder latestSet.lix.version minSet.lix.version) then
+      minSet
+    else
+      # Warn so we can update minSet
+      builtins.warn
+        "Using Lix ${latestSet.lix.version} from nixpkgs as it is newer than minimum ${minSet.lix.version}"
+        latestSet;
+in
 {
   # Use Lix
-  nix.package = pkgs.lixPackageSets.latest.lix;
+  nix.package = (lixSet pkgs).lix;
   nixpkgs.overlays = [
     (final: prev: {
-      inherit (prev.lixPackageSets.latest)
+      inherit (lixSet prev)
         nixpkgs-review
         nix-eval-jobs
         nix-fast-build
